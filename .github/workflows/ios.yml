@@ -1,48 +1,12 @@
-<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Take Room</title>
-<meta name="claude:search" content="Take Room is a free browser music studio (DAW). Make beats on a step sequencer, play synth presets, record multiple tracks from a microphone or the keys, apply pitch correction (auto-tune) and save the mix as a WAV.">
-<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
-img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-:root{--bg:#eceef1;--panel:#fff;--ink:#17191e;--mute:#626875;--line:#d5d8de;--key:#f3f4f6;--rec:#d9243c;--a:#c8262e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0f12;--panel:#191b20;--ink:#f2f3f5;--mute:#989ea9;--line:#2b2e36;--key:#262931;--a:#f0444c;--rec:#ff5266;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0e0f12;--panel:#191b20;--ink:#f2f3f5;--mute:#989ea9;--line:#2b2e36;--key:#262931;--a:#f0444c;--rec:#ff5266;color-scheme:dark}
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:14px Chivo,system-ui,sans-serif}
-main{height:100%;display:flex;flex-direction:column;min-height:560px}h1{font-size:18px;font-weight:900;margin:0 8px 0 0}
-button,select,input,.file{font:inherit;color:inherit;background:var(--key);border:1px solid transparent;border-radius:18px;padding:6px 12px;cursor:pointer}
-input[type=range]{padding:0;width:90px;accent-color:var(--a);background:none}input[type=number]{width:70px}:focus-visible{outline:2px solid var(--a)}
-.on{background:var(--a);color:#fff}#rec{color:var(--rec);font-weight:700}#rec.on{background:var(--rec);color:#fff}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header,nav,.editor{background:var(--panel)}
-header{padding:8px 12px;border-bottom:1px solid var(--line)}#time{font-size:20px;font-variant-numeric:tabular-nums;min-width:76px;text-align:center}
-#msg{color:var(--mute);margin:0;padding:5px 12px;font-size:13px}
-#arr{flex:1;overflow:auto;min-height:150px;border-top:1px solid var(--line)}#tracks{position:relative;min-width:100%;width:max-content;min-height:100%}
-#tracks>p{margin:0;padding:24px 16px;position:sticky;left:0;color:var(--mute)}
-.ruler{height:22px;margin-left:var(--hw);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 60px);min-width:1200px}
-.track{display:flex;border-bottom:1px solid var(--line);min-width:100%}.head{width:var(--hw);flex:none;position:sticky;left:0;z-index:2;background:var(--panel);border-right:1px solid var(--line);padding:8px;align-content:flex-start;gap:4px}
-.head strong{width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.head button,.head select{font-size:12px;padding:3px 8px}
-canvas{align-self:center;height:72px;border-radius:6px;background:color-mix(in srgb,var(--a) 18%,transparent)}
-#ph{position:absolute;top:0;bottom:0;left:var(--hw);width:2px;background:var(--ink);z-index:1;pointer-events:none}
-:root{--hw:200px}@media(max-width:600px){:root{--hw:150px}}
-nav{display:flex;gap:6px;padding:8px 12px;border-top:1px solid var(--line)}
-.editor{padding:0 12px 12px;max-height:48%;overflow:auto}
-#grid{overflow-x:auto;margin-top:10px}.lane{display:grid;grid-template-columns:48px repeat(16,minmax(22px,1fr));gap:3px;margin-bottom:3px;min-width:460px;align-items:center}
-.lane button{height:30px;padding:0;border-radius:4px}.lane button:nth-child(4n+2){border-left:3px solid var(--mute)}
-.lane button.on{background:var(--a)}.lane button.now{box-shadow:inset 0 0 0 3px var(--ink)}
-#keys{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:10px;touch-action:none}
-#keys button{height:110px;border-radius:0 0 8px 8px;background:#fafafa;color:#17191e;display:flex;align-items:flex-end;justify-content:center;user-select:none}#keys button.on{background:var(--a);color:#fff}
-.tiles,.chips{display:grid;gap:6px;margin-top:10px}.tiles{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.tiles button{height:56px;border-radius:12px;font-weight:700}.chips{grid-template-columns:repeat(6,1fr)}
-.tiles .on,.chips .on{background:var(--a);color:#fff}
-.dial{width:104px;height:104px;margin:12px auto 4px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--a) calc(var(--v)*1%),var(--key) 0)}.dial b{width:80px;height:80px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:20px}
-body{--a:#7c3aed;background-image:linear-gradient(160deg,#7c3aed26,#ec489926,#06b6d426)}
-header{background:linear-gradient(100deg,#5b21b6,#be185d,#c2410c);color:#fff}header button,header select,header input,header .file{background:#0005;color:#fff}option{background:#fff;color:#17191e}#rec{background:#fff;color:#b00020}header #rec.on{background:#d9001f;color:#fff}
-nav button:nth-child(1){background:#f9731640}nav button:nth-child(2){background:#06b6d440}nav button:nth-child(3){background:#ec489940}nav button.on{background:var(--a)}
-.lane:nth-child(1){--c:#e11d48}.lane:nth-child(2){--c:#ea580c}.lane:nth-child(3){--c:#0891b2}.lane:nth-child(4){--c:#16a34a}.lane span{color:var(--c);font-weight:700}.lane button{background:color-mix(in srgb,var(--c) 22%,var(--panel))}.lane button.on{background:var(--c)}
-#keys button{border-bottom:12px solid hsl(var(--h) 80% 55%)}#keys button:nth-child(1){--h:0}#keys button:nth-child(2){--h:30}#keys button:nth-child(3){--h:55}#keys button:nth-child(4){--h:130}#keys button:nth-child(5){--h:190}#keys button:nth-child(6){--h:225}#keys button:nth-child(7){--h:270}#keys button:nth-child(8){--h:325}
-.tiles button{color:#fff;background:#6d28d9;opacity:.65}.tiles button:nth-child(2){background:#0e7490}.tiles button:nth-child(3){background:#be123c}.tiles button:nth-child(4){background:#c2410c}.tiles button:nth-child(5){background:#15803d}.tiles button.on{opacity:1;box-shadow:0 0 0 3px var(--ink)}.tiles button:nth-child(1).on{background:#6d28d9
+{
+"name": "Build IPA",
+"on": "workflow_dispatch",
+"jobs": {"build": {"runs-on": "macos-latest", "steps": [
+{"uses": "actions/checkout@v4"},
+{"run": "unzip -o TakeRoom.zip"},
+{"run": "brew install xcodegen && xcodegen generate"},
+{"run": "xcodebuild -project TakeRoom.xcodeproj -target TakeRoom -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT=$PWD/out build"},
+{"run": "mkdir Payload && cp -R out/Release-iphoneos/TakeRoom.app Payload/ && zip -qr TakeRoom.ipa Payload"},
+{"uses": "actions/upload-artifact@v4", "with": {"name": "TakeRoom-ipa", "path": "TakeRoom.ipa"}}
+]}}
+}
